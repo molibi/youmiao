@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: youmiao
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${youmiao.datasource.driver-class-name}
+      url: jdbc:mysql://${youmiao.datasource.host}:${youmiao.datasource.port}/${youmiao.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${youmiao.datasource.username}
+      password: ${youmiao.datasource.password}
+  data:
+    redis:
+      host: ${youmiao.redis.host}
+      port: ${youmiao.redis.port}
+
+
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.youmiao.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  # Windows 中文系统代码页是 936(GBK)，JDK 默认按 GBK 输出日志，
+  # 而 IDEA 控制台按 UTF-8 解码，中文就会显示成 ? 或乱码。这里显式指定 UTF-8。
+  charset:
+    console: UTF-8
+    file: UTF-8
+  level:
+    com:
+      youmiao:
+        mapper: debug
+        service: info
+        controller: info
+
+springdoc:
+  # 保持和课程一致的访问地址：http://localhost:8080/doc.html
+  swagger-ui:
+    path: /doc.html
+  api-docs:
+    path: /v3/api-docs
+
+youmiao:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    # 注意：jjwt 0.12 起 HS256 强制要求密钥长度 >= 32 字节，不足 32 字节 会直接抛 WeakKeyException
+    admin-secret-key: youmiao-mall-admin-secret-key-2026
+    # 设置jwt过期时间
+    # TODO 为了方便测试，现在把过期时间设置长一点
+    admin-ttl: 720000000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+
+    user-secret-key: youmiao-mall-user-secret-key-2026
+    user-ttl: 7200000
+    user-token-name: authentication

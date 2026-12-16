@@ -1,0 +1,21 @@
+youmiao:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    # 宠物护理商城独立数据库（初始化脚本：db/pet_mall.sql）
+    database: pet_shop
+    username: root
+    password: 123456
+  # 本地上传目录（相对于后端进程工作目录）
+  upload:
+    dir: ./uploads
+  redis:
+    host: localhost
+    port: 6379
+  # 门店地址（用于服务范围校验）
+  shop:
+    address: 广州市天河区珠江新城·友喵护理中心
+  # 百度地图开放平台服务端 AK，未配置时跳过配送范围校验
+  baidu:
+    ak: ${BAIDU_AK:}

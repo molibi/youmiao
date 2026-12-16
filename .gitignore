@@ -1,0 +1,14 @@
+**/target/
+.idea/
+*.iml
+*.class
+*Test.java
+**/test/
+**/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/src.bak-*/
+uploads/
+*.log
+.DS_Store
+Thumbs.db

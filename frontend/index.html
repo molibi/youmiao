@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // 防闪烁：首屏渲染前按本地偏好应用护眼（深色）主题
+      (function () {
+        try {
+          if (localStorage.getItem('youmiao_theme') === 'dark') {
+            document.documentElement.classList.add('dark')
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="友喵 YOUMIAO · 猫咪专属的一站式宠物护理商城，精选猫粮、猫砂、玩具与上门洗护SPA。" />
+    <title>友喵 YOUMIAO · 宠物护理商城</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
